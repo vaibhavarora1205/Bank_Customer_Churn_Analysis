@@ -1,0 +1,11 @@
+{
+    "Total Customers": 5000,
+    "Churned Customers": 1098,
+    "Retained Customers": 3902,
+    "Overall Churn Rate (%)": 21.96,
+    "Retention Rate (%)": 78.04,
+    "Average Customer Age": 38.4,
+    "Average Account Balance (\u20ac)": 79309.4,
+    "Average Estimated Salary (\u20ac)": 106590.98,
+    "Average Credit Score": 647.6
+}

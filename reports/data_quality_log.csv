@@ -1,0 +1,9 @@
+Issue found,Number of affected rows,Cleaning action performed
+Exact duplicate customer records,15,Removed duplicate rows using drop_duplicates() keeping first occurrence
+"Inconsistent casing and abbreviations in Gender column (e.g. 'F', 'male', 'FEMALE')",35,Standardized categorical values strictly to 'Male' and 'Female'
+"Inconsistent text casing in Geography column (e.g. 'germany', 'FRANCE')",30,"Standardized to proper title-casing ('France', 'Germany', 'Spain')"
+"Invalid Age values (<18 or >100 years, e.g. -3, 0, 145)",4,Flagged invalid ages as null and imputed with overall median age
+"Invalid CreditScore out of realistic range 350-850 (e.g. 120, 999, 1050)",3,Flagged out-of-bounds credit scores as null and imputed with median credit score
+Missing values in Age column,24,Imputed missing Age with median value (36 years)
+Missing values in CreditScore column,28,Imputed missing CreditScore with median value (647)
+Missing values in EstimatedSalary column,30,"Imputed missing EstimatedSalary with median value (€105,014.90)"

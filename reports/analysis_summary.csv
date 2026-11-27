@@ -1,0 +1,24 @@
+Dimension,Segment_Value,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate_%,Retention_Rate_%
+Geography,France,2525,502,2023,19.88,80.12
+Geography,Germany,1202,350,852,29.12,70.88
+Geography,Spain,1273,246,1027,19.32,80.68
+Gender,Female,2346,588,1758,25.06,74.94
+Gender,Male,2654,510,2144,19.22,80.78
+Age Group,30-40,2171,347,1824,15.98,84.02
+Age Group,41-50,1122,331,791,29.5,70.5
+Age Group,51-60,460,156,304,33.91,66.09
+Age Group,Above 60,203,74,129,36.45,63.55
+Age Group,Below 30,1044,190,854,18.2,81.8
+Number of Products,1,2518,661,1857,26.25,73.75
+Number of Products,2,2286,346,1940,15.14,84.86
+Number of Products,3,151,72,79,47.68,52.32
+Number of Products,4,45,19,26,42.22,57.78
+Active Member Status,Inactive Member,2479,719,1760,29.0,71.0
+Active Member Status,Active Member,2521,379,2142,15.03,84.97
+Complaint Lodged,No Complaint (No),4090,703,3387,17.19,82.81
+Complaint Lodged,Complaint Lodged (Yes),910,395,515,43.41,56.59
+Satisfaction Score,1,790,244,546,30.89,69.11
+Satisfaction Score,2,991,270,721,27.25,72.75
+Satisfaction Score,3,1489,332,1157,22.3,77.7
+Satisfaction Score,4,1065,155,910,14.55,85.45
+Satisfaction Score,5,665,97,568,14.59,85.41
