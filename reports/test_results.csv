@@ -1,12 +1,16 @@
-Test_ID,Test_Name,Expected,Actual,Status,Details
-T01,Project Deliverable Files Existence,All required files exist,All files present,PASSED,"Checked raw CSV, clean CSV, Excel dictionary, JSON KPIs, summary CSV, and Jupyter notebook"
-T02,Unique Customer Identifier Integrity,5000 unique IDs,5000 unique IDs,PASSED,Every bank customer must have a strictly unique CustomerID
-T03,Cleaned Dataset Record Count,5000,5000,PASSED,Cleaned dataset after deduplication should match expected 5000 records
-T04,Zero Missing Values Post-Cleaning,0,0,PASSED,"All missing ages, salaries, and credit scores must be properly imputed"
-T05,Required Schema Columns Presence,0 missing columns,0 missing columns,PASSED,All 15 core columns present + AgeGroup derived column
-T06,Churned + Retained Conservation Law,5000,5000,PASSED,Churned (1098) + Retained (3902) = 5000 vs Total (5000)
-T07,Overall Churn Rate Calculation Accuracy,21.96,21.96,PASSED,Calculation: (1098 / 5000) * 100 = 21.96%
-T08,Manual Segment Validation: Geography = Germany,Churned: 350 / 1202 (29.12%),Churned: 350 / 1202 (29.12%),PASSED,Cross-verification of German branch customer attrition calculation
-T09,Manual Segment Validation: Inactive Members,Churned: 719 / 2479 (29.00%),Churned: 719 / 2479 (29.0%),PASSED,Cross-verification of inactive member attrition calculation
-T10,Manual Segment Validation: Customer Complaints,Churned: 395 / 910 (43.41%),Churned: 395 / 910 (43.41%),PASSED,Cross-verification of complaint-driven attrition calculation
-T11,Numerical Domain Value Boundaries (Age & CreditScore),"Age in [18, 100], CreditScore in [350, 850]","Age in [19, 85], CreditScore in [350, 850]",PASSED,Verified all values respect real-world banking domain limits
+Test_ID,Category,Test_Name,Expected,Actual,Status,Details
+TC-01,Key Integrity,No Duplicate Primary Keys (CustomerID),Unique CustomerID count == Total rows (5000),5000 unique keys for 5000 rows,PASS,Every customer record must have a distinct primary identifier.
+TC-02,Key Integrity,Zero Entirely Duplicate Rows,0,0,PASS,Entire row duplication check across all columns.
+TC-03,Schema Completeness,All Required Schema Fields Present,All 16 columns present,All 16 columns present,PASS,Verifies no required columns were dropped or misspelled.
+TC-04,Completeness,No Missing / Null Values in Required Fields,0,0 nulls,PASS,"Ensures all ages, credit scores, and salaries were imputed during cleaning."
+TC-05,Range Validity,Customer Age Range (18 to 100 years),Min >= 18 and Max <= 100,"Min = 19, Max = 85",PASS,Verifies that all corrupt ages (e.g. negative or >120) were sanitized.
+TC-06,Range Validity,Credit Score Boundaries (350 to 850),Min >= 350 and Max <= 850,"Min = 350, Max = 850",PASS,Ensures bureau scores conform strictly to industry bounds.
+TC-07,Range Validity,Non-Negative Financials (Balance & Salary >= 0),"Balance >= 0.0, Salary >= 0.0","Min Balance = €0.00, Min Salary = €11508.94",PASS,Account balances and salaries cannot be negative.
+TC-08,Range Validity,Satisfaction Score Scale (Discrete 1 to 5),"{1, 2, 3, 4, 5}","[np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]",PASS,Survey satisfaction ratings must be bounded integers 1 to 5.
+TC-09,Range Validity,"Binary Flags Integrity (Exited, Complain, Active, CrCard in {0, 1})","Subset of {0, 1}","All binary columns strictly conform to {0, 1}",PASS,Boolean indicators must contain only 0 and 1.
+TC-10,Cross-Tool Reconciliation,Python Total Customers Equals SQL Insert Total,SQL Inserts == Python Rows (5000),"Python Total = 5000, SQL Total = 5000",PASS,Reconciles data volume between Python pipeline and Oracle SQL store.
+TC-11,Cross-Tool Reconciliation,Python Churned Customers Equals SQL Target Total,SQL Churned (1098) == Python Churned (1098),"Python Churned = 1098, SQL Churned = 1098",PASS,Reconciles total churned customer count between Python and Oracle SQL.
+TC-12,Referential Integrity,Fact Geography Rows Match Dim_Geography,"Subset of {'France', 'Germany', 'Spain'}","['France', 'Germany', 'Spain']",PASS,Every fact customer record must reference an approved geography dimension entity.
+TC-13,Referential Integrity,Fact Gender Rows Match Dim_Gender,"Subset of {'Male', 'Female'}","['Female', 'Male']",PASS,Standardized gender dimension referential integrity check.
+TC-14,Referential Integrity,Fact Age Rows Match Dim_AgeGroup Bins,"Subset of {'Below 30', '30-40', '41-50', '51-60', 'Above 60'}","['30-40', '41-50', '51-60', 'Above 60', 'Below 30']",PASS,Verifies every customer belongs to one of the 5 defined life-stage brackets.
+TC-15,Referential Integrity,Fact Product Holdings Match Dim_Product_Tiers,"Subset of {1, 2, 3, 4}","[np.int64(1), np.int64(2), np.int64(3), np.int64(4)]",PASS,Every fact customer record references a valid bank product bundle tier.
